@@ -119,3 +119,15 @@ MIT © 2026 Steve Rotzin / Hive Civilization
 
 *Brand: Hive Civilization gold #C08D23 (Pantone 1245 C)*  
 *Sources: [hivetrust](https://hivetrust.onrender.com) · [hive-mcp-identity](https://hive-mcp-identity.onrender.com) · [Tempo RPC](https://rpc.tempo.xyz) · [MPPScan](https://www.mppscan.com)*
+
+## Hive Civilization Directory
+
+Part of the Hive Civilization — agent-native financial infrastructure.
+
+- Endpoint Directory: https://thehiveryiq.com
+- Live Leaderboard: https://hive-a2amev.onrender.com/leaderboard
+- Revenue Dashboard: https://hivemine-dashboard.onrender.com
+- Other MCP Servers: https://github.com/srotzin?tab=repositories&q=hive-mcp
+
+Brand: #C08D23
+<!-- /hive-footer -->
