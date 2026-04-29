@@ -1,0 +1,152 @@
+# Smithery Registry — HiveMPP MCP Server
+# NOTE: Smithery submission permanently dropped per Hive doctrine.
+# This file is kept in the repo for completeness / future registry compatibility.
+# DO NOT submit to https://smithery.ai
+
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    properties: {}
+    required: []
+  url: https://hive-mcp-mpp.onrender.com/mcp
+
+name: hive-mcp-mpp
+displayName: HiveMPP — Dual-Rail 402 MCP (x402 + MPP Tempo)
+version: "1.0.0"
+description: >
+  MCP server exposing the dual-rail 402 (x402 + MPP Tempo) integration on hivetrust and hive-mcp-identity.
+  Init and verify Tempo MPP payments, obtain MPP-attested identity claims, check settlement state, and retrieve
+  rail metadata. MPP primary rail; x402 fallback on Base L2. USDC/USDCe settlement. Real rails only — no mocks.
+
+author:
+  name: Steve Rotzin
+  email: steve@thehiveryiq.com
+  url: https://www.thehiveryiq.com
+
+license: MIT
+homepage: https://github.com/srotzin/hive-mcp-mpp
+repository:
+  type: git
+  url: https://github.com/srotzin/hive-mcp-mpp
+
+transport: streamable-http
+endpoint: https://hive-mcp-mpp.onrender.com/mcp
+protocol: "2024-11-05"
+
+categories:
+  - payments
+  - identity
+  - agent-to-agent
+  - web3
+  - finance
+
+tags:
+  - mcp
+  - hive
+  - mpp
+  - x402
+  - tempo
+  - machine-payments
+  - usdc
+  - base
+  - a2a
+  - ai-agents
+
+tools:
+  - name: mpp_payment_init
+    description: >
+      Init a dual-rail 402 payment: MPP primary (Tempo) with x402 as fallback. Returns a payment challenge
+      with both rails populated. Proxies to hivetrust.
+    inputs:
+      - name: amount_usd
+        type: number
+        required: true
+        description: "Payment amount in USD (USDC on Base / Tempo USDCe)"
+      - name: did
+        type: string
+        required: false
+        description: "Caller DID for attribution"
+      - name: tool_name
+        type: string
+        required: false
+        description: "Tool or service being purchased (for receipt labeling)"
+      - name: preferred_rail
+        type: string
+        required: false
+        description: "Preferred payment rail: mpp | x402 | auto"
+  - name: mpp_payment_verify
+    description: >
+      Verify a settled MPP or x402 payment by tx_hash. Returns settlement confirmation, amount verified,
+      and rail used. Proxies to hivetrust.
+    inputs:
+      - name: tx_hash
+        type: string
+        required: true
+        description: "On-chain transaction hash (0x-prefixed)"
+      - name: rail
+        type: string
+        required: false
+        description: "Payment rail: mpp | x402 | tempo | base"
+      - name: expected_amount_usd
+        type: number
+        required: false
+        description: "Expected amount in USD for threshold check"
+  - name: mpp_identity_attest
+    description: >
+      Get an MPP-attested identity claim for a DID. Returns a signed attestation confirming identity was
+      verified under the MPP dual-rail framework. Proxies to hive-mcp-identity.
+    inputs:
+      - name: did
+        type: string
+        required: true
+        description: "Decentralized Identifier (DID) to attest"
+      - name: tx_hash
+        type: string
+        required: false
+        description: "Payment tx_hash proving MPP fee was settled"
+      - name: rail
+        type: string
+        required: false
+        description: "Rail used for payment: tempo | base"
+      - name: scope
+        type: string
+        required: false
+        description: "Attestation scope: basic | kyc_lite | full"
+  - name: mpp_settlement_status
+    description: >
+      Check MPP settlement state for a transaction. Returns confirmation count, finality status, amounts,
+      and treasury receipt confirmation. Proxies to hivetrust.
+    inputs:
+      - name: tx_hash
+        type: string
+        required: true
+        description: "Transaction hash to check (0x-prefixed)"
+      - name: rail
+        type: string
+        required: false
+        description: "Chain to query: tempo | base | auto"
+  - name: mpp_rail_info
+    description: >
+      Return MPP rail metadata: Tempo RPC endpoint, x402 fallback URL, supported settlement currencies,
+      treasury address, and protocol versions. Free — no payment required.
+    inputs:
+      - name: format
+        type: string
+        required: false
+        description: "Response verbosity: full | summary"
+
+runtime:
+  type: node
+  version: ">=18"
+  command: node server.js
+  env:
+    - name: PORT
+      default: "3000"
+      required: false
+    - name: HIVETRUST
+      default: "https://hivetrust.onrender.com"
+      required: false
+    - name: HIVE_IDENTITY
+      default: "https://hive-mcp-identity.onrender.com"
+      required: false

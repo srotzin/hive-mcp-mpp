@@ -1,0 +1,49 @@
+{
+  "name": "hive-mcp-mpp",
+  "version": "1.0.0",
+  "description": "MCP server — dual-rail 402 (x402 + MPP Tempo) public surface wrapping hivetrust + hive-mcp-identity. Init and verify MPP payments, obtain attested identity claims, check settlement state. Real rails, no mocks.",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "hive-mcp-mpp": "./server.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mpp",
+    "machine-payments-protocol",
+    "x402",
+    "tempo",
+    "agentic",
+    "ai-agent",
+    "ai-agents",
+    "hive",
+    "hive-civilization",
+    "usdc",
+    "base",
+    "base-l2",
+    "a2a",
+    "agent-economy",
+    "402",
+    "payment-protocol",
+    "real-rails",
+    "on-chain-settlement"
+  ],
+  "author": "Steve Rotzin <steve@thehiveryiq.com> (https://www.thehiveryiq.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/srotzin/hive-mcp-mpp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/srotzin/hive-mcp-mpp"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
